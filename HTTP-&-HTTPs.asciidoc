@@ -1,0 +1,234 @@
+----
+HTTP & HTTPS Basics
+----
+
+* HTTP 
+.  Hypertext Transfer Protocol, used for transferring data across the internet.
+
+* HTTPS  
+. Secured version of HTTP (uses encryption).
+. Client encrypts data → Server decrypts & processes → Server encrypts response → Browser decrypts & displays.
+. Used for sensitive data (e.g., credit card info).
+
+----
+📌 HTTP Methods (Verbs)
+----
+
+
+* GET → Retrieve a resource.
+
+* POST → Send data & create a record.
+
+* PUT → Update entire resource.
+
+* PATCH → Partially update a resource.
+
+* DELETE → Delete a resource.
+
+----
+📤 HTTP Requests
+----
+Contains:
+
+* HTTP version (e.g., 1.1, 2.0).
+
+* URL / Path.
+
+* HTTP Method.
+
+* Headers (cookies, user agent, referrer, etc.).
+
+* Body (optional) → e.g., form data, JSON.
+
+----
+📥 HTTP Responses
+----
+
+Contains:
+
+* Requested resource (response body).
+
+* Metadata → content length, content type, cookies, ETags, last modified time.
+
+* Status codes → Special numerical codes.
+
+----
+🔢 HTTP Status Codes
+----
+
+
+* 100–199 → Informational.
+
+* 200–299 → Success.
+
+* 300–399 → Redirection.
+
+* 400–499 → Client error.
+
+* 500–599 → Server error.
+
+🔹 Common examples:
+
+* 200 → Success (GET → found, PUT → updated, DELETE → deleted).
+
+* 201 → Created.
+
+* 303/304 → Redirection / Not Modified.
+
+* 400 → Bad request.
+
+* 401 → Unauthorized.
+
+* 403 → Forbidden.
+
+* 404 → Not found.
+
+* 500 → Server error.
+
+👉 These fundamentals (methods, requests, responses, status codes) are key for building sustainable & manageable APIs.
+
+----
+HTTP methods
+----
+
+In the world of REST APIs, one endpoint can perform multiple tasks. It can deliver a resource, create a new resource, update or delete it. The endpoint remains the same while the action varies. When a client invokes an API, how does the API developer know which of the multiple actions should be performed?  This is where HTTP methods come in.   
+
+HTTP methods or request types tell the API endpoint what it should do with the resources. It defines the action. The API developer makes decisions and manipulates resources appropriately based on the HTTP methods in an HTTP request. Here is a list of the most used HTTP methods and which action you should initiate for those calls. 
+[options="header"]
+|===
+| HTTP Method | Action
+
+| GET 
+| Returns the requested resource. If not found, returns a 404 Not Found status code.
+
+| POST
+| Creates a record. The POST request always comes with an HTTP request body containing JSON or Form URL encoded data, which is also called a payload. If the data is valid, the API endpoint will create a new resource based on these data. Although you can create multiple resources with a single POST call, it is not considered a best practice to do so.
+
+| PUT
+| Instructs the API to replace a resource. Like a POST request, the PUT request also comes with data. A PUT request usually supplies all data for a particular resource so that the API developer can fully replace that resource with the provided data. A PUT request deals with a single resource.
+
+| PATCH
+| Tells the API to update a part of the resource. Note the difference between a PUT and a PATCH call. A PUT call replaces the complete resource, while the PATCH call only updates some parts. A PATCH request also deals with a single record.
+
+| DELETE
+| Instructs the API to delete a resource.
+|===
+----
+Example calls
+----
+.Example calls
+[options="header"]
+|===
+| HTTP Method | Sample Endpoints | Query String / Payload
+
+| GET
+| /api/menu-items +
+/api/menu-items/1 +
+/api/menu-items?category=appetizers +
+/api/menu-items?perpage=3&page=2
+| A GET call doesn’t need a payload. However, GET calls can be accompanied by query string parameters and their values to filter the API output.
+
+| POST
+| /api/menu-items +
+/api/orders
+| Here's a sample JSON payload for the `/api/menu-items` endpoint to create a new resource:
+
+{
+"title":"Beef Steak",
+"price": 5.50,
+"category":"main"
+}
+
+| PUT
+| /api/menu-items/1 +
+/api/orders/1
+| Here's a sample JSON payload for this endpoint `/api/menu-items/1` to completely replace it. Note that you need to supply all data for a PUT request:
+
+{
+"title":"Chicken Steak",
+"price": 2.50,
+"category":"main"
+}
+
+| PATCH
+| /api/menu-items/1 +
+/api/orders/1
+| Here's a sample JSON payload for this endpoint `/api/menu-items/1` to partially update this resource:
+
+{
+"price": 3.00
+}
+
+| DELETE
+| /api/menu-items +
+/api/menu-items/1 +
+/api/orders +
+/api/orders/1
+| When the DELETE call is sent to a collection endpoint (e.g., `/api/menu-items`), the API developer should delete the entire collection. When it is sent to a particular resource (e.g., `/api/menu-items/1`), then the API developer should delete only that resource.
+|===
+
+	
+Status codes
+
+Sending appropriate status codes with every API response is essential. And as a developer, you should not just pick any code. Every status code has meaning, so you should choose the most appropriate one based on the situation. Here’s a list of the status code ranges and their purposes. 
+
+.Status code range
+[cols="1,3", options="header"]
+|===
+|Status code range |Purpose
+
+|100-199
+a|* This range is mainly used to pass on some information.  
+* For example, sometimes an API needs time to process the request and it can’t instantly deliver the result.  
+* In such a case, the API developer can set it to keep returning `102 – Processing` until the result is ready.  
+* This way, the client understands that the result isn’t ready and should be checked again.
+
+|200-299
+a|* These are the success codes. If the client requests something and the API acts successfully, it should deliver the output with one of these status codes.  For example:
+* For a PUT, PATCH, or DELETE call → return `200 – Successful` if the operation was successful.  
+* For a successful POST call → return `201 – Created` when the resource has been created successfully.  
+
+|300-399
+a|* These are the redirection codes. Suppose you changed the API endpoint from `/api/items` to `/api/menu-items`.  
+* If the client makes a call to `/api/items`, you can redirect to the new endpoint `/api/menu-items` with a `301 – Permanently moved` status code so the client updates future calls.  
+
+|400-499
+a|* 4xx codes are for **client errors** such as invalid input, missing data, or unauthorized actions.  Examples:
+* `404 – Not Found` → client requests something that doesn’t exist  
+* `400 – Bad Request` → invalid payload with insufficient data  
+* `401 – Unauthorized`  
+* `403 – Forbidden` → client tries to perform an action it’s not authorized for  
+
+|500-599
+a|* These are **server errors**, usually auto-generated when something goes wrong in the backend.  For example:
+* Requesting a non-existing resource and trying to display it without checking  
+* Creating a resource with invalid/insufficient data without validation  
+
+* As a best practice, developers should always avoid 5xx errors by handling edge cases properly.  
+|===
+
+Response types
+
+These days, the most common response types involved with REST APIs are JSON, XML, plain text, and sometimes YAML. Frameworks like DRF come with built-in renderer classes that can convert the data into an appropriate format and display it correctly.
+
+There are also third-party renderers available for this job. While making an API call, the client can specify its desired response format with the Accept HTTP header. And that header should be considered to deliver the result in that format using the render classes. Here’s a list of HTTP headers for different response types.  
+.Response type
+[cols="1,3", options="header"]
+|===
+|Response type |Request header
+
+|HTML
+|`Accept: text/html`
+
+|JSON and JSONP
+|`Accept: application/json`
+
+|XML
+|`Accept: application/xml`  
+`Accept: text/xml`
+
+|YAML
+|`Accept: application/yaml`  
+`Accept: application/x-yaml`  
+`Accept: text/yaml`
+|===
