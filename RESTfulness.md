@@ -85,6 +85,21 @@
   - `/orders/{orderId}/menu-items` → menu items for an order  
   - `/customers/{customerId}/orders` → orders of a specific customer
 
+| URI                           | Status | Why                                                                 |
+|-------------------------------|--------|---------------------------------------------------------------------|
+| /customers                    | Good   | Plural and lowercase                                                |
+| /customers/16/phone-number    | Good   | Lowercase and hyphen used to separate words                         |
+| /customers/16/address/home    | Good   | Lowercase, no trailing slash, displays hierarchical relationship    |
+| /users/{userId}               | Good   | Variable in camelCase, and no hyphen in the variable name           |
+| /Customers                    | Bad    | Title case                                                          |
+| /generalMembers               | Bad    | camelCase, no hyphens to separate words                             |
+| /MenuItems / /GeneralMembers  | Bad    | Pascal case                                                         |
+| /customers/16/tel-no          | Bad    | Abbreviation                                                        |
+| /customers/16/phone_number    | Bad    | Underscores                                                         |
+| /customers/16/phonenumber     | Bad    | No separation of words                                              |
+| /users/{user-id}              | Bad    | Variable should be in camelCase, and hyphen between words           |
+
+
 - **Hierarchical relationships**
   - Use forward slashes `/` to indicate related objects:
     - `/library/books/{bookId}/author` → author of a specific book
