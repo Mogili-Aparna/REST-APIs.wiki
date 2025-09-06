@@ -2,10 +2,9 @@
 ### Setup Steps
 
 * **Step 1: Install VS Code**
-    Make sure you've already installed Visual Studio Code on your computer.
-
+    * download and install the IDE from Microsoft's website - [code.visualstudio.com](https://code.visualstudio.com/download)
 * **Step 2: Install Python**
-    Download and install the latest version of **Python** from the official website.
+    Download and install the latest version of **Python** from the [python.org](https://python.org)
 
 * **Step 3: Install VS Code Extensions**
     In VS Code, open the Extensions panel (`Cmd + Shift + X` or `Ctrl + Shift + X`) and install the **"Python" extension** from Microsoft. For more functionality, consider installing "Python Indent" and "Djaneiro."
@@ -22,5 +21,3 @@
         brew install pipenv
         ```
     To verify the installation, type `pipenv` and press Enter; a list of commands should appear.
-
-You're now ready to begin your Django API project with a properly configured environment.
