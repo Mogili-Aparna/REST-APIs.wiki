@@ -124,3 +124,43 @@
 
 - **Key Takeaway**
   - Well-chosen API endpoint names improve clarity, predictability, and usability for developers and teams.
+
+
+# Why Use Query Parameters Instead of File Extensions in API Endpoints
+
+## 1. Using the Accept Header
+HTTP provides the `Accept` header so clients can specify the preferred response format:<br>GET /orders/42<br>Accept: application/json<br>or<br>GET /orders/42<br>Accept: application/xml<br>
+
+**Pros:**
+- Follows HTTP specification strictly.
+- Cleaner URLs.
+- Works well when clients can set headers (e.g., apps, Postman).
+
+**Cons:**
+- Some clients (web forms, simple curl commands, shared links) can’t easily set headers.
+- Harder to test directly in a browser (browsers default to `Accept: text/html`).
+
+---
+
+## 2. Using Query Parameters
+Specify the response format in the URL itself:<br>/orders/42?format=json<br>/orders/42?format=xml<br>
+
+**Pros:**
+- Easy to test directly in a browser.
+- The URL clearly shows the requested format.
+- Useful for public APIs with basic clients.
+
+**Cons:**
+- Less "pure" REST, since content negotiation is technically meant to happen via headers.
+- Can become messy if overused with too many query parameters.
+
+---
+
+## ✅ Best Practice
+- **Internal APIs / apps:** Prefer the `Accept` header (follows HTTP semantics).  
+- **Public APIs / developer-friendly APIs:** Support query parameters for convenience.  
+
+**Tip:** Many APIs support **both**:
+- Default to the `Accept` header.
+- Allow a `format` query parameter as an easy override.
+
