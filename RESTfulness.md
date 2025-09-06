@@ -145,7 +145,7 @@
 
 <br>
 
-> API can accept multiple user ids, then they should be separated using a comma, as demonstrated below.<br>
+- API can accept multiple ids, then ids should be separated using a comma(even though its a special character), as demonstrated below.<br>
 
 | URI                     | Status | Why                     |
 |-------------------------|--------|------------------------|
@@ -166,14 +166,14 @@
 
 <br>
 
-> Instead, your client should be able to indicate its expected format in a query string, just like this. <br>
+- Instead, your client should be able to indicate its expected format in a query string, just like this. <br>
 
 | URI                                             | Status | Why               |
 |------------------------------------------------|--------|-----------------|
 | /sports/basketball/teams/{teamId}?format=json | Good   | No file extension |
 | /sports/basketball/teams/{teamId}?format=xml  | Good   | No file extension |
 <br>
-> Similarly, if your API is serving a static file, for example, CSS or JavaScript files, you should use endpoints like the following to deliver the minified and original source file. You can also use a query string to get the minified or original version.  Some API developers use the output format like file extension at the end of the regular API endpoints, which is also bad practice.   
+- Similarly, if your API is serving a static file, for example, CSS or JavaScript files, you should use endpoints like the following to deliver the minified and original source file. You can also use a query string to get the minified or original version.  Some API developers use the output format like file extension at the end of the regular API endpoints, which is also bad practice.   
 <br>
 
 | URI                                | Status | Why                                                        |
