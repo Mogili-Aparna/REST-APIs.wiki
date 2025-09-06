@@ -63,3 +63,64 @@
 - Follow constraints (stateless, cacheable, layered, etc.) to make an API RESTful.  
 - Resources are the building blocks, always represented via unique URLs.  
 - Consistency and explicitness are critical (especially due to statelessness).  
+
+# Best Practices for Naming REST API Endpoints
+
+- **Importance of API endpoints**
+  - Determines what data the server sends to your app.
+  - Conveys purpose clearly for developers and long-term project maintenance.
+
+- **Uniform Resource Identifier (URI)**
+  - Also called endpoint or URL path.
+  - First thing users notice; first impressions matter.
+
+- **Formatting**
+  - Always use **lowercase letters** and **hyphens** to separate words.
+  - Avoid underscores, snake_case, camelCase, or title case for endpoint names.
+  - Exception: variables like `userId` or `orderId` use **camelCase** wrapped in `{}`.
+
+- **Examples**
+  - `/orders` → all orders  
+  - `/orders/{orderId}` → specific order  
+  - `/orders/{orderId}/menu-items` → menu items for an order  
+  - `/customers/{customerId}/orders` → orders of a specific customer
+
+- **Hierarchical relationships**
+  - Use forward slashes `/` to indicate related objects:
+    - `/library/books/{bookId}/author` → author of a specific book
+    - `/authors/{authorId}/books` → all books by an author
+
+- **Use nouns for resources**
+  - Always represent resources as nouns, never verbs.
+  - Good: `books`, `orders`, `users`  
+  - Bad: `getAllBooks`, `deleteUser`, `saveOrder`
+  - Avoid using CRUD verbs (`create`, `read`, `update`, `delete`) in endpoint names.
+  - Use HTTP methods (`GET`, `POST`, `PUT`, `DELETE`) to perform actions.
+
+- **Avoid file extensions in endpoints**
+  - Don't use `/orders/{orderId}.json` or `.xml`.
+  - Use **query string parameters** instead:
+    - `/orders/{orderId}?format=json`
+    - `/orders/{orderId}?format=xml`
+
+- **Filtering and search**
+  - Use query parameters for filtering:
+    - `/menu-items?category=appetizer`
+    - `/menu-items?category=main` or `/menu-items?category=dessert`
+
+- **Trailing slashes**
+  - Do **not** add a trailing slash at the end of endpoints.
+  - Bad: `/orders/`  
+  - Good: `/orders`
+
+- **Summary of Best Practices**
+  - Use **lowercase** URI formatting.
+  - Indicate **hierarchical relationships** with `/`.
+  - Use **nouns** for resources.
+  - Avoid **file extensions** in endpoint names.
+  - Use **query parameters** for filtering and formats.
+  - Do **not** use trailing slashes.
+  - Maintain a **consistent naming strategy**.
+
+- **Key Takeaway**
+  - Well-chosen API endpoint names improve clarity, predictability, and usability for developers and teams.
