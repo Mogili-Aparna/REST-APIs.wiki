@@ -159,7 +159,7 @@ Specify the response format in the URL itself:<br>/orders/42?format=json<br>/ord
 
 ## ✅ Best Practice
 - **Public APIs:** Prefer the `Accept` header (follows HTTP semantics).  
-- **Internal APIs / apps / developer-friendly APIs:** Support query parameters for convenience.Allowing query parameters can be convenient for quick testing, scripting, or internal tools.
+- **Internal APIs / developer-friendly APIs:** Support query parameters for convenience.Allowing query parameters can be convenient for quick testing, scripting, or internal tools.
 
 > Note: Query parameters can be easier to test in a browser or with simple clients that cannot set headers, making them useful for internal or experimental APIs.
 
