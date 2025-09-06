@@ -93,7 +93,7 @@
 | /users/{userId}               | Good   | Variable in camelCase, and no hyphen in the variable name           |
 | /Customers                    | Bad    | Title case                                                          |
 | /generalMembers               | Bad    | camelCase, no hyphens to separate words                             |
-| /MenuItems / /GeneralMembers  | Bad    | Pascal case                                                         |
+| /MenuItems<br>/GeneralMembers  | Bad    | Pascal case                                                         |
 | /customers/16/tel-no          | Bad    | Abbreviation                                                        |
 | /customers/16/phone_number    | Bad    | Underscores                                                         |
 | /customers/16/phonenumber     | Bad    | No separation of words                                              |
