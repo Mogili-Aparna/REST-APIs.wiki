@@ -1,9 +1,7 @@
-# HTTP & HTTPS Basics
-
-### HTTP  
+## HTTP  
 - Hypertext Transfer Protocol, used for transferring data across the internet.
 
-### HTTPS  
+## HTTPS  
 - Secured version of HTTP (uses encryption).  
 - Client encrypts data → Server decrypts & processes → Server encrypts response → Browser decrypts & displays.  
 - Used for sensitive data (e.g., credit card info).
