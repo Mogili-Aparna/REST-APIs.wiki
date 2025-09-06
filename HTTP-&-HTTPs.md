@@ -85,7 +85,7 @@ Here is a list of the most used HTTP methods and which action you should initiat
 
 ---
 
-# Example Calls
+### Example Calls
 
 | HTTP Method | Sample Endpoints | Query String / Payload |
 |-------------|------------------|-------------------------|
