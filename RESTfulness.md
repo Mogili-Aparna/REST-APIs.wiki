@@ -104,13 +104,16 @@
   - Use forward slashes `/` to indicate related objects:
     - `/library/books/{bookId}/author` → author of a specific book
     - `/authors/{authorId}/books` → all books by an author
+<br>
+
 | URI                                     | Status |
 |----------------------------------------|--------|
 | /store/customers/{customerId}/orders    | Good   |
 | /store/orders/{orderId}                 | Good   |
 | /store/orders/{orderId}/menu-items      | Good   |
 
->Similarly, a library can have books from many authors. Each of these books has an ISBN number.
+>Similarly, a library can have books from many authors. Each of these books has an ISBN number.<br>
+
 | URI                            | Status |
 |--------------------------------|--------|
 | /library/authors/books          | Good   |
@@ -121,7 +124,8 @@
   - Good: `books`, `orders`, `users`  
   - Bad: `getAllBooks`, `deleteUser`, `saveOrder`
   - Avoid using CRUD verbs (`create`, `read`, `update`, `delete`) in endpoint names.
-  - Use HTTP methods (`GET`, `POST`, `PUT`, `DELETE`) to perform actions.
+  - Use HTTP methods (`GET`, `POST`, `PUT`, `DELETE`) to perform actions.<br>
+
 | URI                 | Expects       | Status | Why                                                         |
 |---------------------|---------------|--------|------------------------------------------------------------|
 | /orders             | Collection    | Good   | Uses a noun, not a verb                                    |
@@ -132,13 +136,17 @@
 
 -**Avoid special characters**
 
-  -always avoid special characters in API endpoints. They can be confusing and technically complex for users. Consider the following bad examples.
+  -always avoid special characters in API endpoints. They can be confusing and technically complex for users. Consider the following bad examples.<br>
+
 | URI                     | Status | Why                |
 |-------------------------|--------|------------------|
 | /users/12|23|23/address | Bad    | Special character `|` |
 | /orders/16/menu^items   | Bad    | Special character `^` |
+
 <br>
-> API can accept multiple user ids, then they should be separated using a comma, as demonstrated below.
+
+> API can accept multiple user ids, then they should be separated using a comma, as demonstrated below.<br>
+
 | URI                     | Status | Why                     |
 |-------------------------|--------|------------------------|
 | /users/12,23,23/address | Good   | Uses a comma for separation |
@@ -149,20 +157,26 @@
   - Use **query string parameters** instead:
     - `/orders/{orderId}?format=json`
     - `/orders/{orderId}?format=xml`
-  - Similarly, to deliver a minified version or source version of a JavaScript file, you use API endpoints like /assets/Js/ jquery/3.6.0/min. Or /assets/js/moment/2.29.4/original.
+  - Similarly, to deliver a minified version or source version of a JavaScript file, you use API endpoints like /assets/Js/ jquery/3.6.0/min. Or /assets/js/moment/2.29.4/original.<br>
+
 | URI                                     | Status | Why                        |
 |----------------------------------------|--------|----------------------------|
 | /sports/basketball/teams/{teamId}.json | Bad    | File extension at the end  |
 | /sports/basketball/teams/{teamId}.xml  | Bad    | File extension at the end  |
+
 <br>
-> Instead, your client should be able to indicate its expected format in a query string, just like this. 
+
+> Instead, your client should be able to indicate its expected format in a query string, just like this. <br>
+
 | URI                                             | Status | Why               |
 |------------------------------------------------|--------|-----------------|
 | /sports/basketball/teams/{teamId}?format=json | Good   | No file extension |
 | /sports/basketball/teams/{teamId}?format=xml  | Good   | No file extension |
 <br>
-> Similarly, if your API is serving a static file, for example, CSS or JavaScript files, you should use endpoints like the following to deliver the minified and original source file. You can also use a query string to get the minified or original version.  Some API developers use the output format like file extension at the end of the regular API endpoints, which is also bad practice.   <br>
-| URI                                 | Status | Why                                                        |
+> Similarly, if your API is serving a static file, for example, CSS or JavaScript files, you should use endpoints like the following to deliver the minified and original source file. You can also use a query string to get the minified or original version.  Some API developers use the output format like file extension at the end of the regular API endpoints, which is also bad practice.   
+<br>
+
+| URI                                | Status | Why                                                        |
 |------------------------------------|--------|------------------------------------------------------------|
 | /assets/js/jquery/3.12/min          | Good   | No file extension                                         |
 | /assets/js/jquery/3.12/source       | Good   | No file extension                                         |
@@ -175,6 +189,7 @@
   - Use query parameters for filtering:
     - `/menu-items?category=appetizer`
     - `/menu-items?category=main` or `/menu-items?category=dessert`<br>
+
 | URI                                  | Status | Why                                           |
 |-------------------------------------|--------|-----------------------------------------------|
 | /users/{userId}/locations            | Good   | Hierarchical                                  |
