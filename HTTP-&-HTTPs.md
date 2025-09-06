@@ -223,5 +223,5 @@ An **operation is idempotent** if performing it **multiple times has the same ef
 ---
 
 💡 **Quick way to remember:**  
-> “If I click it 5 time
+> “If I click it 5 times and the result is the same as clicking once, it’s idempotent.”
 
