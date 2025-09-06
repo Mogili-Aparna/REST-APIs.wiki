@@ -127,7 +127,7 @@
   - Well-chosen API endpoint names improve clarity, predictability, and usability for developers and teams.
 
 
-# Why Use Query Parameters Instead of File Extensions in API Endpoints
+# API Response Format Handling: Trade-offs
 
 ## 1. Using the Accept Header
 HTTP provides the `Accept` header so clients can specify the preferred response format:<br>GET /orders/42<br>Accept: application/json<br>or<br>GET /orders/42<br>Accept: application/xml<br>
