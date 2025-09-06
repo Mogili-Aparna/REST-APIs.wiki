@@ -279,33 +279,18 @@ Specify the response format in the URL itself:<br>/orders/42?format=json<br>/ord
   - Sending POST requests: use `-X POST` and `-d` to include request body.
   - No graphical interface.
 
-- **Postman**
-  - Cross-platform desktop and web app.
-  - Graphical interface simplifies testing and debugging APIs.
-  - Reduces time spent on fiddling with API details.
-  - Additional learning materials available on the Postman website.
+| Feature / Aspect          | Postman                                                   | Insomnia                                         |
+|---------------------------|-----------------------------------------------------------|-------------------------------------------------|
+| **Platform**              | Desktop app + Web version                                  | Desktop app only                                 |
+| **Ease of Use**           | Powerful but can be overwhelming for beginners            | Lightweight and very user-friendly             |
+| **Collaboration**         | Excellent: team workspaces, share collections             | Limited collaboration features                  |
+| **API Types Supported**   | REST, GraphQL, SOAP (with plugins)                        | REST, GraphQL                                   |
+| **Advanced Features**     | Testing, automation, mock servers, monitoring             | Focused on requests & responses                 |
+| **Performance**           | Can feel heavy                                           | Lightweight and fast                             |
+| **Best For**              | Teams, automation, industry-standard workflows            | Learning, experimenting, quick testing         |
+| **Cost**                  | Free + Paid plans for advanced features                   | Free (desktop)                                  |
+| **Recommendation**        | Use for collaboration and advanced workflows             | Use for quick testing, learning, and simplicity|
 
-- **Insomnia REST Client**
-  - Free, cross-platform REST API client with a user-friendly interface.
-  - Stores, organizes, and executes API requests.
-  - Desktop version only.
-  - All requests saved in collections.
-
-- **Using Insomnia**
-  - Create a request collection: `Create > Request Collection`, name it.
-  - Create a new HTTP request: `Plus icon > HTTP Request` (or `Cmd+N / Ctrl+N`).
-  - Rename request for clarity (e.g., "first request").
-  - Select HTTP method (GET, POST, etc.).
-  - Enter API URL (e.g., `httpbin.org/get?project=LittleLemon`).
-  - Click **Send** to view response.
-  
-- **POST request in Insomnia**
-  - Create new request and select **POST** method.
-  - Enter URL (e.g., `httpbin.org/post`).
-  - Input arguments via **Body tab**: Form URL Encoded or JSON.
-  - Enter argument name and value (e.g., `project = LittleLemon`).
-  - Send request to see output.
-  - Multiple requests can be created and reused anytime.
 
 - **Summary**
   - Tools covered: **Curl**, **Postman**, **Insomnia**.
