@@ -147,11 +147,11 @@ Predictable endpoints reduce the learning curve for developers.
 
 Example:
 
-GET /users → list users
-GET /users/42 → fetch user #42
-POST /users → create a user
-PUT /users/42 → update user #42
-DELETE /users/42 → delete user #42
+* GET /users → list users
+* GET /users/42 → fetch user #42
+* POST /users → create a user
+* PUT /users/42 → update user #42
+* DELETE /users/42 → delete user #42
 
 
 Following this pattern makes APIs intuitive and consistent.
@@ -181,7 +181,8 @@ Misusing methods (e.g., `GET` for deletion) can break optimizations or cause sec
 ---
 
 ## 5. Improved Developer Experience
-Good method usage makes APIs self-documenting. Developers spend less time reading docs and more time building because the behavior is obvious from the method + endpoint structure.
+* Good method usage makes APIs self-documenting. 
+* Developers spend less time reading docs and more time building because the behavior is obvious from the method + endpoint structure.
 
 ---
 
