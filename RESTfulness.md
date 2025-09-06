@@ -102,6 +102,7 @@
   - Use **query string parameters** instead:
     - `/orders/{orderId}?format=json`
     - `/orders/{orderId}?format=xml`
+  - Similarly, to deliver a minified version or source version of a JavaScript file, you use API endpoints like /assets/Js/ jquery/3.6.0/min. Or /assets/js/moment/2.29.4/original.
 
 - **Filtering and search**
   - Use query parameters for filtering:
