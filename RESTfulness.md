@@ -104,6 +104,17 @@
   - Use forward slashes `/` to indicate related objects:
     - `/library/books/{bookId}/author` → author of a specific book
     - `/authors/{authorId}/books` → all books by an author
+| URI                                     | Status |
+|----------------------------------------|--------|
+| /store/customers/{customerId}/orders    | Good   |
+| /store/orders/{orderId}                 | Good   |
+| /store/orders/{orderId}/menu-items      | Good   |
+
+>Similarly, a library can have books from many authors. Each of these books has an ISBN number.
+| URI                            | Status |
+|--------------------------------|--------|
+| /library/authors/books          | Good   |
+| /library/book/{bookId}/isbn     | Good   |
 
 - **Use nouns for resources**
   - Always represent resources as nouns, never verbs.
@@ -111,6 +122,26 @@
   - Bad: `getAllBooks`, `deleteUser`, `saveOrder`
   - Avoid using CRUD verbs (`create`, `read`, `update`, `delete`) in endpoint names.
   - Use HTTP methods (`GET`, `POST`, `PUT`, `DELETE`) to perform actions.
+| URI                 | Expects       | Status | Why                                                         |
+|---------------------|---------------|--------|------------------------------------------------------------|
+| /orders             | Collection    | Good   | Uses a noun, not a verb                                    |
+| /users/{userId}     | Single user   | Good   | Uses a noun and proper hierarchical relationship and naming convention |
+| /order              | Collection    | Bad    | Uses singular noun; collections should be plural          |
+| /getOrder           | Single resource | Bad  | Uses a verb, camelCase                                      |
+| /getUser/{userId}   | Single user   | Bad    | Uses a verb, camelCase                                      |
+
+-**Avoid special characters**
+
+  -always avoid special characters in API endpoints. They can be confusing and technically complex for users. Consider the following bad examples.
+| URI                     | Status | Why                |
+|-------------------------|--------|------------------|
+| /users/12|23|23/address | Bad    | Special character `|` |
+| /orders/16/menu^items   | Bad    | Special character `^` |
+  >API can accept multiple user ids, then they should be separated using a comma, as demonstrated below.
+| URI                     | Status | Why                     |
+|-------------------------|--------|------------------------|
+| /users/12,23,23/address | Good   | Uses a comma for separation |
+
 
 - **Avoid file extensions in endpoints**
   - Don't use `/orders/{orderId}.json` or `.xml`.
@@ -118,16 +149,49 @@
     - `/orders/{orderId}?format=json`
     - `/orders/{orderId}?format=xml`
   - Similarly, to deliver a minified version or source version of a JavaScript file, you use API endpoints like /assets/Js/ jquery/3.6.0/min. Or /assets/js/moment/2.29.4/original.
+| URI                                     | Status | Why                        |
+|----------------------------------------|--------|----------------------------|
+| /sports/basketball/teams/{teamId}.json | Bad    | File extension at the end  |
+| /sports/basketball/teams/{teamId}.xml  | Bad    | File extension at the end  |
+>Instead, your client should be able to indicate its expected format in a query string, just like this. 
+| URI                                             | Status | Why               |
+|------------------------------------------------|--------|-----------------|
+| /sports/basketball/teams/{teamId}?format=json | Good   | No file extension |
+| /sports/basketball/teams/{teamId}?format=xml  | Good   | No file extension |
+>Similarly, if your API is serving a static file, for example, CSS or JavaScript files, you should use endpoints like the following to deliver the minified and original source file. You can also use a query string to get the minified or original version.  Some API developers use the output format like file extension at the end of the regular API endpoints, which is also bad practice.    
+| URI                                 | Status | Why                                                        |
+|------------------------------------|--------|------------------------------------------------------------|
+| /assets/js/jquery/3.12/min          | Good   | No file extension                                         |
+| /assets/js/jquery/3.12/source       | Good   | No file extension                                         |
+| /assets/js/jquery/3.12/?format=min  | Good   | No file extension                                         |
+| /assets/js/jquery/3.12/?format=source | Good | No file extension                                         |
+| /menu-items?format=json             | Good   | Perfectly named endpoint with expected output format in a query string |
+| /menu-items.json                    | Bad    | Uses the expected output format as the file extension    |
 
 - **Filtering and search**
   - Use query parameters for filtering:
     - `/menu-items?category=appetizer`
     - `/menu-items?category=main` or `/menu-items?category=dessert`
+| URI                                  | Status | Why                                           |
+|-------------------------------------|--------|-----------------------------------------------|
+| /users/{userId}/locations            | Good   | Hierarchical                                  |
+| /users/{userId}/locations?country=USA | Good  | camelCase, no separation of words            |
+| /articles?per-page=10&page=2         | Good   | Proper use of query string                    |
+| /users/{userId}/locations/USA        | Bad    | Doesn't use a query string to filter data    |
+| /articles/page/2/items-per-page/10   | Bad    | Redundant and obscure                         |
 
 - **Trailing slashes**
-  - Do **not** add a trailing slash at the end of endpoints.
+  - When Sharing,Do **not** add a trailing slash at the end of endpoints.
   - Bad: `/orders/`  
   - Good: `/orders`
+
+| URI                               | Status | Why              |
+|----------------------------------|--------|-----------------|
+| /users/{userId}                   | Good   | No trailing slash |
+| /articles/{articleId}/author      | Good   | No trailing slash |
+| /users/{userId}/                  | Bad    | Trailing slash   |
+| /articles/{articleId}/author/     | Bad    | Trailing slash   |
+
 
 - **Summary of Best Practices**
   - Use **lowercase** URI formatting.
