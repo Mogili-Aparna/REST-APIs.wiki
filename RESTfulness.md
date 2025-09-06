@@ -264,3 +264,49 @@ Specify the response format in the URL itself:<br>/orders/42?format=json<br>/ord
 - Default to the `Accept` header.
 - Allow a `format` query parameter as an easy override.
 
+# Tools for Testing and Interacting with APIs
+
+- **Importance of tools**
+  - Help developers work quickly and efficiently.
+  - Make API testing and exploration easier.
+  - Cross-platform support: Windows, macOS, Linux.
+  - Some tools, like Insomnia, will be used throughout the course.
+
+- **Curl**
+  - Command-line tool for making HTTP requests.
+  - Available on all major operating systems.
+  - Sending GET requests: `curl <API_URI>`.
+  - Sending POST requests: use `-X POST` and `-d` to include request body.
+  - No graphical interface.
+
+- **Postman**
+  - Cross-platform desktop and web app.
+  - Graphical interface simplifies testing and debugging APIs.
+  - Reduces time spent on fiddling with API details.
+  - Additional learning materials available on the Postman website.
+
+- **Insomnia REST Client**
+  - Free, cross-platform REST API client with a user-friendly interface.
+  - Stores, organizes, and executes API requests.
+  - Desktop version only.
+  - All requests saved in collections.
+
+- **Using Insomnia**
+  - Create a request collection: `Create > Request Collection`, name it.
+  - Create a new HTTP request: `Plus icon > HTTP Request` (or `Cmd+N / Ctrl+N`).
+  - Rename request for clarity (e.g., "first request").
+  - Select HTTP method (GET, POST, etc.).
+  - Enter API URL (e.g., `httpbin.org/get?project=LittleLemon`).
+  - Click **Send** to view response.
+  
+- **POST request in Insomnia**
+  - Create new request and select **POST** method.
+  - Enter URL (e.g., `httpbin.org/post`).
+  - Input arguments via **Body tab**: Form URL Encoded or JSON.
+  - Enter argument name and value (e.g., `project = LittleLemon`).
+  - Send request to see output.
+  - Multiple requests can be created and reused anytime.
+
+- **Summary**
+  - Tools covered: **Curl**, **Postman**, **Insomnia**.
+  - They help create, test, and interact with APIs efficiently.
