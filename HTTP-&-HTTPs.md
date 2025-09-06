@@ -192,3 +192,36 @@ Using the right HTTP method aligns your API with web standards, making it clear,
 ---
 
 *Tip:* Avoid patterns like `GET /deleteUser?id=42`; instead, use `DELETE /users/42` for clarity and consistency.
+
+# Understanding Idempotent in APIs
+
+---
+
+## Definition
+An **operation is idempotent** if performing it **multiple times has the same effect as doing it once**.  
+
+- Repeating the request does not change the server state beyond the first call.
+
+---
+
+## Examples in HTTP
+
+| Method   | Idempotent? | Why |
+|----------|------------|-----|
+| `GET`    | ✅ Yes     | Fetching data repeatedly doesn’t change anything. |
+| `PUT`    | ✅ Yes     | Updating a resource with the same data multiple times leaves it unchanged after the first update. |
+| `DELETE` | ✅ Yes     | Deleting a resource once or multiple times has the same effect: it’s gone. |
+| `POST`   | ❌ No      | Creating a resource multiple times creates multiple new entries. |
+
+---
+
+## Why it matters
+- **Reliability:** Clients can retry idempotent requests safely (e.g., after a network error).  
+- **Predictability:** The server state won’t “break” after repeated calls.  
+- **Caching & optimization:** Some systems use idempotency to cache safely or prevent duplicates.
+
+---
+
+💡 **Quick way to remember:**  
+> “If I click it 5 time
+
