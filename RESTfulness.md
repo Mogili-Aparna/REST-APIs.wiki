@@ -137,7 +137,8 @@
 |-------------------------|--------|------------------|
 | /users/12|23|23/address | Bad    | Special character `|` |
 | /orders/16/menu^items   | Bad    | Special character `^` |
-  >API can accept multiple user ids, then they should be separated using a comma, as demonstrated below.
+<br>
+> API can accept multiple user ids, then they should be separated using a comma, as demonstrated below.
 | URI                     | Status | Why                     |
 |-------------------------|--------|------------------------|
 | /users/12,23,23/address | Good   | Uses a comma for separation |
@@ -153,12 +154,14 @@
 |----------------------------------------|--------|----------------------------|
 | /sports/basketball/teams/{teamId}.json | Bad    | File extension at the end  |
 | /sports/basketball/teams/{teamId}.xml  | Bad    | File extension at the end  |
->Instead, your client should be able to indicate its expected format in a query string, just like this. 
+<br>
+> Instead, your client should be able to indicate its expected format in a query string, just like this. 
 | URI                                             | Status | Why               |
 |------------------------------------------------|--------|-----------------|
 | /sports/basketball/teams/{teamId}?format=json | Good   | No file extension |
 | /sports/basketball/teams/{teamId}?format=xml  | Good   | No file extension |
->Similarly, if your API is serving a static file, for example, CSS or JavaScript files, you should use endpoints like the following to deliver the minified and original source file. You can also use a query string to get the minified or original version.  Some API developers use the output format like file extension at the end of the regular API endpoints, which is also bad practice.    
+<br>
+> Similarly, if your API is serving a static file, for example, CSS or JavaScript files, you should use endpoints like the following to deliver the minified and original source file. You can also use a query string to get the minified or original version.  Some API developers use the output format like file extension at the end of the regular API endpoints, which is also bad practice.   <br>
 | URI                                 | Status | Why                                                        |
 |------------------------------------|--------|------------------------------------------------------------|
 | /assets/js/jquery/3.12/min          | Good   | No file extension                                         |
@@ -171,7 +174,7 @@
 - **Filtering and search**
   - Use query parameters for filtering:
     - `/menu-items?category=appetizer`
-    - `/menu-items?category=main` or `/menu-items?category=dessert`
+    - `/menu-items?category=main` or `/menu-items?category=dessert`<br>
 | URI                                  | Status | Why                                           |
 |-------------------------------------|--------|-----------------------------------------------|
 | /users/{userId}/locations            | Good   | Hierarchical                                  |
@@ -183,7 +186,7 @@
 - **Trailing slashes**
   - When Sharing,Do **not** add a trailing slash at the end of endpoints.
   - Bad: `/orders/`  
-  - Good: `/orders`
+  - Good: `/orders`<br>
 
 | URI                               | Status | Why              |
 |----------------------------------|--------|-----------------|
