@@ -124,6 +124,36 @@ There are also third-party renderers available for this job. While making an API
 | **XML** | `Accept: application/xml` <br> `Accept: text/xml` |
 | **YAML** | `Accept: application/yaml` <br> `Accept: application/x-yaml` <br> `Accept: text/yaml` |
 
+## JSON versus XML
+
+### Introduction
+**JSON** gained popularity because it’s simple and lightweight. Creating or parsing JSON is easier than XML.  
+**XML** has its own advantages: it’s more readable for complex data and supports attributes that JSON doesn’t.  
+
+JSON is very popular among JavaScript developers because they can read and write JSON just like regular objects.  
+
+The table below compares features of both formats.
+
+---
+
+### JSON vs XML Comparison
+
+| **Aspect** | **JSON** | **XML** |
+|------------|----------|----------|
+| **Definition** | JSON (JavaScript Object Notation) is a lightweight, dependency-free data format. | XML (Extensible Markup Language) is a powerful, tag-based format, similar to HTML. XML can represent complex data. |
+| **Data Size** | Smaller in size, requires less bandwidth. | More verbose, takes up more bandwidth. |
+| **Structure** | Key-value pairs. <br><br> Example:<br>```json<br>{<br>  "author": "Jack London",<br>  "title": "Seawolf"<br>}<br>``` | Tag-based, no key-value pairs.<br><br> Example:<br>```xml<br><?xml version="1.0" encoding="UTF-8"?><br><root><br>  <author>Jack London</author><br>  <title>Seawolf</title><br></root><br>``` |
+| **Arrays** | Simple representation.<br><br> Example:<br>```json<br>{<br>  "items": [1,2,3,4,5]<br>}<br>``` | Verbose representation.<br><br> Example:<br>```xml<br><?xml version="1.0" encoding="UTF-8"?><br><root><br>  <items><br>    <element>1</element><br>    <element>2</element><br>    <element>3</element><br>    <element>4</element><br>    <element>5</element><br>  </items><br></root><br>``` |
+| **Performance** | Faster to generate and parse. Requires less memory and processing power. | Slower to generate and parse. Requires more memory and processing power. |
+| **Comments** | Does **not** support comments. | Supports comments in the data. |
+
+---
+
+## Summary
+- **Use JSON** when speed, simplicity, and lightweight data exchange are required.  
+- **Use XML** when you need attributes, metadata, or highly structured/complex data representation.  
+
+
 # Why Using the Right HTTP Method for CRUD Matters
 
 Knowing and using the right **HTTP method** for each **CRUD (Create, Read, Update, Delete)** operation matters because it makes your API clear, predictable, and reliable.
