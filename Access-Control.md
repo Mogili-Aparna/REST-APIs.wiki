@@ -131,7 +131,7 @@ For example:
 - The server verifies if the user belongs to the appropriate group or role.  
 - Based on that, it allows or denies the action.  
 
-##Where to create : 
+### Where to create : 
 - weblogic server or Django admin panel and other web servers comes with excellent support for the user group system.
 - If you log into the admin panel, you will find two distinct sections – users and groups.From here, you can create groups or roles like Manager, Editor, Customer, Admin and so on and assign privileges to these groups. 
 -The admin panel allows to manage groups throughout the project. You can add and remove privileges to groups as the project grows,But creating groups with privileges is not enough. After creating these groups and assigning users to them, you need to write some code in the function or class-based views that determine if authenticated users belong to those groups and then make decisions based on that
