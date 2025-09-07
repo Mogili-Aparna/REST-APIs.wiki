@@ -1,11 +1,9 @@
 # Consequences of a Poorly Designed API Project
 
 ## Introduction
-Creating a good API project can be challenging. You need to stick to conventions, write proper error checks in your code, perform security checks, and make sure that your APIs use processing power and bandwidth optimally.  
+Creating a good API project can be challenging. Need to stick to conventions, writing proper error checks in code, perform security checks, and making sure that APIs use processing power and bandwidth optimally.  
 
-This all takes **time and proper planning**. But what happens if you don’t properly plan and execute your APIs?  
-
-Let’s examine some of the **consequences of a poorly designed API project**.
+The **consequences of a poorly designed API project** are: 
 
 ---
 
@@ -13,9 +11,9 @@ Let’s examine some of the **consequences of a poorly designed API project**.
 
 | **Reasons** | **Consequences** |
 |-------------|------------------|
-| Poor security checks in the code, no authentication or authorization checks, improper file permission, and not using SSL | Sensitive data can leak without proper security checks, permissions, or SSL. Attackers can steal user data before it reaches your API server. Severe financial damage and trust issues may follow. |
+| Poor security checks in the code, no authentication or authorization checks, improper file permission, and not using SSL | Sensitive data can leak without proper security checks, permissions, or SSL. Attackers can steal user data before it reaches API servers. Severe financial damage and trust issues may follow. |
 
-**Fix:** Add proper security checks in your code and create a solid authorization layer to prevent unauthorized access. Always double-check sensitive API endpoints before deploying them to production.  
+**Fix:** Add proper security checks in the code and create a solid authorization layer to prevent unauthorized access. Always double-check sensitive API endpoints before deploying them to production.  
 
 ---
 
@@ -35,7 +33,7 @@ Let’s examine some of the **consequences of a poorly designed API project**.
 |-------------|------------------|
 | Unoptimized code, improper business logic, lack of data validation, unoptimized SQL queries or model relationships, lack of database indexes, and no caching | Poorly written code and queries can consume unnecessary computing power and memory. This increases database load, slows down the system, and raises infrastructure costs. |
 
-**Fix:** Optimize your code, queries, and database indexing. Implement caching and review your database-related code before deploying.  
+**Fix:** Optimize code, queries, and database indexing. Implement caching and reviewing database-related code before deploying.  
 
 ---
 
@@ -73,9 +71,9 @@ Let’s examine some of the **consequences of a poorly designed API project**.
 
 | **Reasons** | **Consequences** |
 |-------------|------------------|
-| Keeping everything in one big Django app, adding all business logic in the views | Large apps become unmanageable over time. Debugging, adding features, or reusing logic becomes painful. Leads to redundant code, poor maintainability, and performance issues. |
+| Keeping everything in one big module/service, mixing all business logic directly with request-handling code | Large applications become unmanageable over time. Debugging, adding features, or reusing logic becomes painful. Leads to redundant code, poor maintainability, and performance issues. |
 
-**Fix:** Distribute features into multiple smaller Django apps in a decoupled way. Place reusable business logic in models, not only in views.  
+**Fix:** Break the application into smaller, decoupled components (e.g., services, modules, or packages) that each handle a specific concern. Keep request-handling logic separate from business logic and data logic, so features can be reused and maintained more easily.  
 
 ---
 
@@ -84,4 +82,4 @@ Taking the time to properly design an API project from the start will save effor
 
 The consequences of a poorly designed API affect **everyone** — API developers, client application developers, and end users.  
 
-Keep these best practices in mind to make your API projects **secure, efficient, and user-friendly**.  
+following these best practices will make API projects **secure, efficient, and user-friendly**.  
