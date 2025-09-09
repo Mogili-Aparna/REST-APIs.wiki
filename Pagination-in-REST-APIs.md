@@ -27,7 +27,7 @@ Example: `GET /menu-items?per_page=2&page=4`
 Steps:
 1. Import paginator:  
 ```python
-   from django.core.paginator import Paginator, EmptyPage 
+    from django.core.paginator import Paginator, EmptyPage 
 ```
 1. Use it in your view:<br>
 ```python
