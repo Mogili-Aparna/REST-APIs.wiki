@@ -511,3 +511,11 @@ This means:
 - **Expensive DB queries** → Database/query cache.  
 - **Global static assets** → Browser/CDN cache.  
 - **Mixed workloads** → Use multi-layer caching with TTL and invalidation strategy.  
+
+### Additional resources
+
+* [Overview of security in Django](https://docs.djangoproject.com/en/4.1/topics/security/)
+
+* [Memcached: Open source, high-performance, distributed memory object caching system](https://memcached.org/)
+
+* [Redis: Open source, in-memory data store used by developers as a database, cache, streaming engine and message broker](https://redis.io/)
