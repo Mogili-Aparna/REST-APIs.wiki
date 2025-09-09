@@ -84,3 +84,7 @@ Technique | Java Example | Explanation
 
 * In Java (Spring Boot): use Jsoup / OWASP Sanitizer for HTML sanitization, and PreparedStatement / ORM for SQL.
  ✅ Following these practices ensures that APIs are secure, robust, and resilient against common attacks.
+
+### Additional resources
+
+* [Overview of security in Django](https://docs.djangoproject.com/en/4.1/topics/security/)
