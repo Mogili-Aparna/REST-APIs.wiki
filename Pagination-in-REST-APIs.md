@@ -10,11 +10,12 @@
 ## 🔄 Pagination Flow
 ```mermaid
 flowchart LR
-A[Client Request with page& size params] --> B{Backend Service}
-B --> C[Validate inputs and sanitize]
-C --> D[Fetch limited rows from DB(SQL safe)]
-D --> E[Format response:items + metadata]
-E --> F[Send JSON response back to client]
+    A[Client Request with page & size params] --> B{Backend Service}
+    B --> C["Validate inputs (sanitize)"]
+    C --> D["Fetch limited rows from DB (SQL safe)"]
+    D --> E["Format response: items + metadata"]
+    E --> F[Send JSON response back to client]
+
 ```
 
 ---
