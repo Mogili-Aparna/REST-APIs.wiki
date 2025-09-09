@@ -29,7 +29,7 @@ Steps:
 ```python
     from django.core.paginator import Paginator, EmptyPage 
 ```
-1. Use it in your view:<br>
+2. Use it in your view:<br>
 ```python
 def menu_items(request):
     per_page = int(request.GET.get("per_page", 2))
@@ -56,7 +56,7 @@ def menu_items(request):
 ```java
 public interface MenuItemRepository extends JpaRepository<MenuItem, Long> {}
 ```
-1. Use Pageable in your controller:<br>
+2. Use Pageable in your controller:<br>
 ```java
 @RestController
 @RequestMapping("/menu-items")
@@ -78,7 +78,7 @@ public class MenuItemController {
     }
 }
 ```
-1. Responses include pagination metadata:
+3. Responses include pagination metadata:
 ```json
 {
   "content": [...],
