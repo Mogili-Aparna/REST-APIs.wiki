@@ -52,7 +52,7 @@ flowchart TD
     subgraph Layers
         E -->|Query Cache| E
         D -->|Script Cache / Redis / Memcached| D
-        C -->|Proxy Cache (headers)| C
+        C -->|"Proxy Cache (headers)"| C
         A -->|Browser Cache| A
     end
 ```
