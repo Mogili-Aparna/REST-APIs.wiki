@@ -29,19 +29,18 @@ Steps:
    ```python
    from django.core.paginator import Paginator, EmptyPage ```
 1. Use it in your view:<br>
-`def menu_items(request):`<br>
-    `per_page = int(request.GET.get("per_page", 2))`<br>
-    `page = int(request.GET.get("page", 1))`<br>
-<br>
-    `paginator = Paginator(MenuItem.objects.all(), per_page)`<br>
-<br>
-    `try:`<br>
-        `items = paginator.page(page)`<br>
-    `except EmptyPage:`<br>
-        `items = []`<br>
-<br>
-    `serializer = MenuItemSerializer(items, many=True)`<br>
-    `return JsonResponse(serializer.data, safe=False)`<br>
+```python
+def menu_items(request):
+    per_page = int(request.GET.get("per_page", 2))
+    page = int(request.GET.get("page", 1))
+    paginator = Paginator(MenuItem.objects.all(), per_page)
+    try:
+        items = paginator.page(page)
+    except EmptyPage:
+        items = []
+    serializer = MenuItemSerializer(items, many=True)
+    return JsonResponse(serializer.data, safe=False)
+```
 
 1. If a page doesn’t exist → return an empty array.
 1. If per_page exceeds the allowed max (e.g., 10) → return 400 Bad Request.
@@ -55,36 +54,37 @@ Steps:
 1. Add PagingAndSortingRepository or JpaRepository:
 `public interface MenuItemRepository extends JpaRepository<MenuItem, Long> {}`
 1. Use Pageable in your controller:<br>
-`@RestController`<br>
-`@RequestMapping("/menu-items")`<br>
-`public class MenuItemController {`<br>
-<br>
-    `@Autowired`<br>
-    `private MenuItemRepository repository;`<br>
-<br>
-    `@GetMapping`<br>
-    `public Page<MenuItem> getMenuItems(`<br>
-        `@RequestParam(defaultValue = "0") int page,`<br>
-        `@RequestParam(defaultValue = "5") int size`<br>
-    `) {`<br>
-        `if (size > 10) {`<br>
-            `throw new ResponseStatusException(`<br>
-                `HttpStatus.BAD_REQUEST, "Max page size is 10"`<br>
-            `);`<br>
-        `}`<br>
-        `Pageable pageable = PageRequest.of(page, size);`<br>
-        `return repository.findAll(pageable);`<br>
-    `}`<br>
-`}`<br>
+```java
+@RestController
+@RequestMapping("/menu-items")
+public class MenuItemController {
+    @Autowired`<br>
+    private MenuItemRepository repository;
+    @GetMapping
+    public Page<MenuItem> getMenuItems(
+        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(defaultValue = "5") int size
+    ) {
+        if (size > 10) {
+            throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST, "Max page size is 10"
+            );
+        }
+        Pageable pageable = PageRequest.of(page, size);
+        return repository.findAll(pageable);
+    }
+}
+```
 1. Responses include pagination metadata:
-`{`<br>
-  `"content": [...],`<br>
-  `"totalPages": 20,`<br>
-  `"totalElements": 200,`<br>
-  `"size": 5,`<br>
-  `"number": 0`<br>
-`}`<br>
-
+```json
+{
+  "content": [...],
+  "totalPages": 20,
+  "totalElements": 200,
+  "size": 5,
+  "number": 0
+}
+```
 📌 Comparison
 <html><head></head><body>
 Feature | Django (DRF) | Spring Boot (Java)
