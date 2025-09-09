@@ -9,7 +9,7 @@
 
 ## 🔄 Pagination Flow
 ```mermaid
-flowchart LR
+flowchart TD
     A[Client Request with page & size params] --> B{Backend Service}
     B --> C["Validate inputs (sanitize)"]
     C --> D["Fetch limited rows from DB (SQL safe)"]
