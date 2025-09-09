@@ -67,7 +67,7 @@ Example | Code | Explanation
 ❌ Incorrect (String formatting) | python<br>cursor.execute(f"SELECT * FROM menu WHERE id = {menu_id}") | Input is injected directly → vulnerable.
 ❌ Incorrect (Quoted placeholder) | python<br>cursor.execute("SELECT * FROM menu WHERE id = '%s'", [menu_id]) | %s inside quotes → treated as string literal, not parameter.
 
-### ✅ Java Alternatives
+### ✅ Java
 Technique | Java Example | Explanation
 -- | -- | --
 ✅ PreparedStatement (Recommended) | java<br>PreparedStatement ps = conn.prepareStatement("SELECT * FROM menu WHERE id = ?");<br>ps.setInt(1, menuId);<br>ResultSet rs = ps.executeQuery(); | Uses placeholders ? and safely escapes inputs.
