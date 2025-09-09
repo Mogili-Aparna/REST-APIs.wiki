@@ -29,7 +29,7 @@ Tomato Pasta <script>alert('hello')</script>
 
 * Without sanitization → The script executes when the menu item title is displayed.
 
-* With sanitization → <script> is converted to &lt;script&gt; and is safe.
+* With sanitization → <script> is converted to `&lt;script&gt;` and is safe.
 
 ### ✅ Solution in Django (Python)
 
