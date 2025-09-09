@@ -488,4 +488,27 @@ This means:
 * Adds a custom header (X-Cache-Status) to check whether the response came from cache or backend.
 
 
+## Choosing the Right Caching Layer
+
+| Caching Layer          | Where It Sits                          | Best Use Cases / When to Use                                                                 | Real-Life System Examples                        | Notes / Considerations                                                                 |
+|------------------------|----------------------------------------|---------------------------------------------------------------------------------------------|-------------------------------------------------|---------------------------------------------------------------------------------------|
+| **Browser / Client Cache** | User’s browser or client device        | Static resources (images, CSS, JS), API GET responses that rarely change                     | Gmail, YouTube (static assets)                  | Use HTTP headers like `Cache-Control`, `ETag`. Reduces server load and latency.       |
+| **CDN / Reverse Proxy Cache** | Between client and server (e.g., Cloudflare, Nginx, Varnish) | Content that is read-heavy and mostly shared across users, semi-static content              | Netflix, Instagram, Medium                       | Handles caching for multiple clients, reduces origin server hits.                     |
+| **Application-Level Cache** | Within your app (e.g., in-memory, Redis, Memcached) | Frequently requested dynamic data, session info, DB query results                             | Twitter timeline cache, Amazon product info     | Best for complex objects, computations, or DB-heavy operations. TTL management needed.|
+| **Database / Query Cache** | Inside database layer or via DB proxy | Expensive queries, aggregations, or reports                                                | MySQL query cache, PostgreSQL materialized views | DB-level caching reduces query load, but may need careful invalidation.               |
+| **Edge / Microservice Cache** | Close to the service or microservice | Service-specific data, API results, user-specific computed responses                        | Uber surge pricing cache, Slack message cache  | Reduces latency for microservices and internal APIs.                                   |
+| **Hybrid / Multi-Layer Caching** | Combination of above layers         | Systems with both static + dynamic content, high-read traffic                                | Facebook feed, e-commerce cart + product info  | Helps balance freshness vs performance; requires good invalidation strategy.          |
+
+### What is “Read-Heavy”?
+- **General guideline:** If a resource is requested **hundreds to thousands of times per second**, it is read-heavy.  
+- **Example:**  
+  - 10k+ hits/min for a shared API or web page → Reverse proxy/CDN caching recommended.  
+  - 1–100 hits/sec for dynamic per-user data → Application-level cache is sufficient.  
+
+### Tips for Choosing a Layer
+- **Read-heavy & shared data** → Reverse proxy / CDN.  
+- **Dynamic per-user data** → App-level cache or microservice cache.  
+- **Expensive DB queries** → Database/query cache.  
+- **Global static assets** → Browser/CDN cache.  
+- **Mixed workloads** → Use multi-layer caching with TTL and invalidation strategy.  
 
