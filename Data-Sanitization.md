@@ -29,7 +29,7 @@ Tomato Pasta <script>alert('hello')</script>
 
 * Without sanitization → The script executes when the menu item title is displayed.
 
-* With sanitization → <script> is converted to `&lt;script&gt;` and is safe.
+* With sanitization → `<script>` is converted to `&lt;script&gt;` and is safe.
 
 ### ✅ Solution in Django (Python)
 
@@ -37,13 +37,13 @@ Use the bleach library.
 Steps
 1. Install bleach: `pipenv install bleach`
 1. Import in serializers.py: `import bleach`
-1. Sanitize field:
-           `def validate_title(self, value):`
-                `return bleach.clean(value)`
-Or sanitize multiple fields:
-          `def validate(self, data):`
-            `data["title"] = bleach.clean(data["title"])`
-            `return data`
+1. Sanitize field:<br>
+           `def validate_title(self, value):`<br>
+                `return bleach.clean(value)`<br>
+Or sanitize multiple fields:<br>
+          `def validate(self, data):`<br>
+            `data["title"] = bleach.clean(data["title"])`<br>
+            `return data`<br>
 ### ✅ Solution in Java (Spring Boot)
 Threat | Java Alternative
 -- | --
