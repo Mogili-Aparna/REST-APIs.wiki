@@ -8,14 +8,11 @@
 - Always set a **maximum limit per page** to prevent abuse (e.g., rejecting requests over 50 with a `400 Bad Request`).  
 
 ## 🔄 Pagination Flow
-
 ```mermaid
-flowchart LR 
-A[Client Request with page & size params] --> B{Backend Service} 
-B --> C[Validate inputs (sanitize)] 
-C --> D[Fetch limited rows from DB (SQL safe)] 
-D --> E[Format response: items + metadata] 
-E --> F[Send JSON response back to client]
+A --> B
+B --> C
+C --> D
+D --> E
 ```
 
 ---
