@@ -60,7 +60,7 @@ Centralized Validation | In Spring Boot, use @Valid + @Pattern or custom validat
 * SQL injection is performed by injecting SQL queries into input fields to manipulate the database.
 * Best practice → Never run raw SQL unless absolutely necessary.
 
-###✅ Correct vs Incorrect Examples (Python)
+### ✅ Correct vs Incorrect Examples (Python)
 Example | Code | Explanation
 -- | -- | --
 ✅ Correct | python<br>cursor.execute("SELECT * FROM menu WHERE id = %s", [menu_id]) | Uses parameterized query without quotes. Secure.
@@ -73,6 +73,9 @@ Technique | Java Example | Explanation
 ✅ PreparedStatement (Recommended) | java<br>PreparedStatement ps = conn.prepareStatement("SELECT * FROM menu WHERE id = ?");<br>ps.setInt(1, menuId);<br>ResultSet rs = ps.executeQuery(); | Uses placeholders ? and safely escapes inputs.
 ❌ Statement with Concatenation | java<br>Statement st = conn.createStatement();<br>ResultSet rs = st.executeQuery("SELECT * FROM menu WHERE id = " + menuId); | Vulnerable because user input is directly appended.
 ✅ ORM (Hibernate / JPA) | java<br>MenuItem item = entityManager.find(MenuItem.class, menuId); | Automatically parameterized queries, safe by default.
+
+---
+
 📌 Conclusion
 
 * Always sanitize input data to prevent XSS and SQL Injection.
