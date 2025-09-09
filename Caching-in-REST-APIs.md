@@ -514,8 +514,8 @@ This means:
 
 ### Additional resources
 
-* [Overview of security in Django](https://docs.djangoproject.com/en/4.1/topics/security/)
-
 * [Memcached: Open source, high-performance, distributed memory object caching system](https://memcached.org/)
 
 * [Redis: Open source, in-memory data store used by developers as a database, cache, streaming engine and message broker](https://redis.io/)
+
+<img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/f0a9a512-fa01-4ccd-a82b-a959841de955" />
