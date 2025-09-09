@@ -15,8 +15,8 @@ flowchart LR
     B --> C[Validate inputs (sanitize)]
     C --> D[Fetch limited rows from DB (SQL safe)]
     D --> E[Format response: items + metadata]
-    E --> F[Send JSON response back to client]
-```
+    E --> F[Send JSON response back to client]```
+
 ---
 
 ## 🐍 Pagination in Django REST Framework
