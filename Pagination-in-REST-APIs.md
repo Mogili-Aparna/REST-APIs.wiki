@@ -26,8 +26,9 @@ Example: `GET /menu-items?per_page=2&page=4`
 
 Steps:
 1. Import paginator:  
-   ```python
-   from django.core.paginator import Paginator, EmptyPage ```
+```python
+   from django.core.paginator import Paginator, EmptyPage 
+```
 1. Use it in your view:<br>
 ```python
 def menu_items(request):
@@ -52,7 +53,9 @@ def menu_items(request):
 * Example: GET /menu-items?page=0&size=5
 
 1. Add PagingAndSortingRepository or JpaRepository:
-`public interface MenuItemRepository extends JpaRepository<MenuItem, Long> {}`
+```java
+public interface MenuItemRepository extends JpaRepository<MenuItem, Long> {}
+```
 1. Use Pageable in your controller:<br>
 ```java
 @RestController
@@ -85,8 +88,7 @@ public class MenuItemController {
   "number": 0
 }
 ```
-📌 Comparison
-<html><head></head><body>
+📌
 Feature | Django (DRF) | Spring Boot (Java)
 -- | -- | --
 Pagination library | django.core.paginator | Pageable via Spring Data JPA
@@ -95,7 +97,6 @@ Default values | per_page=2, page=1 | page=0, size=5
 Max page size limit | Custom check + 400 Bad Request | Custom validation + 400 Bad Request
 Empty pages | Return empty array [] | Returns empty content: []
 
-</body></html>
 
 
 
