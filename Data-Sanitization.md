@@ -24,7 +24,7 @@ Why?
 - Hackers can use `<img>` tags to add unwanted trackers.  
 
 **Example Attack**  
-```text
+
 Tomato Pasta <script>alert('hello')</script>
 
 * Without sanitization → The script executes when the menu item title is displayed.
