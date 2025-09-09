@@ -8,7 +8,7 @@ Additionally, client applications can suffer attacks like **cross-site scripting
 👉 Data validation alone is not enough.  
 While **Django** performs sanitization behind the scenes, you should implement additional sanitization for project-specific requirements.  
 
-In this section, you will learn:  
+Table of Contents:  
 - How to avoid **script injection**  
 - How to avoid **SQL injection**  
 - Alternatives in **Java (Spring / JDBC)**
