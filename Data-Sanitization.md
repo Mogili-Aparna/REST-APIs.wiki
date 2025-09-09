@@ -1,21 +1,4 @@
-<html><head></head><body><p>Got it 👍<br>
-I’ll:</p>
-<ol>
-<li>
-<p>Keep <strong>all your content intact</strong> (no dropping/shortening).</p>
-</li>
-<li>
-<p>Add <strong>Java alternatives</strong> for sanitization (Spring Boot / JDBC / Hibernate style).</p>
-</li>
-<li>
-<p>Summarize into a <strong>raw Markdown format</strong> ready to paste into your GitHub wiki.</p>
-</li>
-<li>
-<p>Use <strong>tables</strong> where it makes sense (HTML/JS sanitization, SQL injection prevention).</p>
-</li>
-</ol>
-<p>Here’s the full Markdown:</p>
-<pre><code class="language-markdown"># 🛡️ Data Sanitization
+# 🛡️ Data Sanitization
 
 ## 📌 Introduction
 Sanitization is the process of cleaning data from potential threats.  
@@ -109,7 +92,3 @@ Centralized Validation | In Spring Boot, use @Valid + @Pattern or custom validat
 </ul>
 <p>✅ Following these practices ensures your APIs are <strong>secure, robust, and resilient</strong> against common attacks.</p>
 <pre><code>
----
-
-Do you also want me to **add code snippets for a Spring Boot REST controller** that automatically applies both sanitization and SQL safety, so your wiki has a direct Python vs Java comparison?
-</code></pre></body></html>
