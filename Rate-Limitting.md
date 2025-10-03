@@ -117,6 +117,9 @@ public class TokenBucket {
 - **RateLimiter (TokenBucketRateLimiter)** → checks/updates tokens.  
 - **RetrieveRulesTask** → pulls rules from Rules Service.  
 
+<img width="1146" height="571" alt="RateLimitter-InterfacesAndClasses drawio" src="https://github.com/user-attachments/assets/b7939f73-9c6e-4b1c-95dc-8a9e2783ff36" />
+
+
 ## Distributed Rate Limiting
 - Problem: Requests may not be evenly distributed across hosts.  
 - Each host must **share token usage info** to stay consistent.  
