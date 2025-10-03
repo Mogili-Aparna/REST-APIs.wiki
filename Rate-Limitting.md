@@ -45,6 +45,66 @@
   - Refill tokens over time.  
   - Reject if no tokens available.  
 
+```java
+/**
+ * Token Bucket implementation for Rate Limiting.
+ * 
+ * - Controls how many requests are allowed within a given time window.
+ * - Uses a "bucket" filled with tokens at a fixed rate.
+ * - Each request consumes tokens. If not enough tokens are available, request is rejected.
+ */
+public class TokenBucket {
+    
+    private final long maxBucketSize;   // Maximum number of tokens the bucket can hold
+    private final long refillRate;      // Tokens added per second
+
+    private double currentBucketSize;   // Current number of tokens available
+    private long lastRefillTimestamp;   // Last time the bucket was refilled (in nanoseconds)
+
+    /**
+     * Constructor
+     * @param maxBucketSize Maximum tokens allowed in the bucket
+     * @param refillRate Number of tokens added per second
+     */
+    public TokenBucket(long maxBucketSize, long refillRate) {
+        this.maxBucketSize = maxBucketSize;
+        this.refillRate = refillRate;
+        this.currentBucketSize = maxBucketSize;  // Start full
+        this.lastRefillTimestamp = System.nanoTime();  // Initialize with current time
+    }
+
+    /**
+     * Attempts to allow a request.
+     * @param tokens Number of tokens required (usually 1 per request, but can be >1 for costly operations)
+     * @return true if request is allowed (tokens consumed), false if throttled
+     */
+    public synchronized boolean allowRequest(int tokens) {
+        refill(); // Refill tokens before checking availability
+
+        if (currentBucketSize >= tokens) {
+            currentBucketSize -= tokens;  // Consume tokens
+            return true; // Request allowed
+        }
+
+        return false; // Not enough tokens → request throttled
+    }
+
+    /**
+     * Refills the bucket with tokens accumulated since the last refill.
+     */
+    private void refill() {
+        long now = System.nanoTime();
+        double tokensToAdd = ((now - lastRefillTimestamp) / 1e9) * refillRate;
+        
+        // Add tokens but don't exceed max bucket size
+        currentBucketSize = Math.min(maxBucketSize, currentBucketSize + tokensToAdd);
+
+        lastRefillTimestamp = now;
+    }
+}
+
+```
+
 ### Example:
 - Bucket size = 10, refill = 10/s.  
 - Request costs 6 → remaining 4.  
