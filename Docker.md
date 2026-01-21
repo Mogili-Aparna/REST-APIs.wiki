@@ -123,12 +123,12 @@ A **Virtual Machine** is an emulation of a physical computer running inside anot
 ## Virtual Machine Architecture
 
 
-Hardware
-└── Host OS
-└── Hypervisor
-├── VM 1 (Guest OS + App + Libraries)
-├── VM 2 (Guest OS + App + Libraries)
-└── VM 3 (Guest OS + App + Libraries)
+Hardware <br>
+└── Host OS <br>
+└── Hypervisor <br>
+├── VM 1 (Guest OS + App + Libraries) <br>
+├── VM 2 (Guest OS + App + Libraries) <br>
+└── VM 3 (Guest OS + App + Libraries) <br>
 
 ### VM Downsides
 
@@ -141,12 +141,12 @@ Hardware
 
 ## Docker Architecture
 
-Hardware
-└── Host OS
-└── Docker Engine
-├── Container 1 (App + Libs)
-├── Container 2 (App + Libs)
-└── Container 3 (App + Libs)
+Hardware <br>
+└── Host OS <br>
+└── Docker Engine <br>
+├── Container 1 (App + Libs) <br>
+├── Container 2 (App + Libs) <br>
+└── Container 3 (App + Libs) <br>
 
 ### Key Difference
 
