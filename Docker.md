@@ -723,17 +723,6 @@ Features:
 - Cloud providers offer native registries for tighter integration
 
 ---
-Got it 👍
-The issue is **any fenced block (``` or ~~~)** or even clean Markdown will get interpreted by the ChatGPT UI.
-
-### ✅ The only reliable way
-
-I’ll give you the content as **plain text with Markdown characters escaped**, so **nothing is rendered**, and you can paste it directly into GitHub where it will work normally after you remove the backslashes (or even keep them if GitHub auto-handles).
-
-Below is **NON-RENDERED plain text** 👇
-(Every Markdown symbol is escaped)
-
----
 
 # Spring Boot with Docker – How It Works
 
@@ -1073,20 +1062,16 @@ You have successfully:
 - Stored image locally
 - Pushed image to Docker Hub
 ---
-Got it 👍
-I’ll give this as **PLAIN MARKDOWN TEXT (escaped)** so **ChatGPT will NOT render it**, and you can safely paste it into your GitHub repo / wiki.
-
----
 
 ## Docker Image Commands
 
 ### Pull an Image from Docker Registry
 
-docker pull <image-name>
+'docker pull image-name'
 
 Example:
 
-docker pull nginx
+'docker pull nginx'
 
 - Downloads an image from Docker Hub (or another registry)
 - Used when the image does not exist locally
@@ -1095,11 +1080,11 @@ docker pull nginx
 
 ### Push an Image to Docker Registry
 
-docker push <username>/<image-name>
+'docker push username/image-name'
 
 Example:
 
-docker push mogiliaps/ecom-application
+'docker push mogiliaps/ecom-application'
 
 - Uploads a local image to Docker Hub
 - Requires Docker login
@@ -1117,8 +1102,8 @@ docker images
 
 ### Remove an Image
 
-docker rmi <image-id>
-docker rmi <image-name>
+'docker rmi image-id'
+'docker rmi image-name'
 
 - Deletes an image from local storage
 - Useful for freeing disk space
@@ -1129,7 +1114,7 @@ docker rmi <image-name>
 
 ### Run a Container from an Image
 
-docker run -it -d -p <host-port>:<container-port> --name <container-name> <image-name>
+'docker run -it -d -p host-port:container-port --name container-name image-name'
 
 Flags explained:
 
@@ -1141,14 +1126,15 @@ Flags explained:
 
 Example:
 
-docker run -it -d -p 8080:8080 --name ecom-container mogiliaps/ecom-application
+'docker run -it -d -p 8080:8080 --name ecom-container mogiliaps/ecom-application'
 
 ---
 
 ### Stop a Running Container
 
-docker stop <container-id>
-docker stop <container-name>
+'docker stop container-id'
+
+'docker stop container-name'
 
 - Gracefully stops a running container
 
@@ -1156,8 +1142,8 @@ docker stop <container-name>
 
 ### Start a Stopped Container
 
-docker start <container-id>
-docker start <container-name>
+'docker start container-id'
+'docker start container-name'
 
 - Restarts a previously stopped container
 
@@ -1165,8 +1151,8 @@ docker start <container-name>
 
 ### Remove a Container
 
-docker rm <container-id>
-docker rm <container-name>
+'docker rm container-id'
+'docker rm container-name'
 
 - Deletes a stopped container
 - Container must be stopped before removal
@@ -1175,7 +1161,7 @@ docker rm <container-name>
 
 ### List Running Containers
 
-docker ps
+'docker ps'
 
 - Shows only **running** containers
 
@@ -1183,7 +1169,7 @@ docker ps
 
 ### List All Containers (Running + Stopped)
 
-docker ps -a
+'docker ps -a'
 
 - Shows both running and stopped containers
 
@@ -1191,8 +1177,8 @@ docker ps -a
 
 ### View Container Logs
 
-docker logs <container-id>
-docker logs <container-name>
+'docker logs container-id'
+'docker logs container-name'
 
 - Displays application logs from the container
 - Very useful for debugging containerized apps
@@ -1201,11 +1187,11 @@ docker logs <container-name>
 
 ### Access a Running Container (Shell Access)
 
-docker exec -it <container-name> bash
+'docker exec -it container-name bash'
 
 Example:
 
-docker exec -it ecom-container bash
+'docker exec -it ecom-container bash'
 
 - Opens a terminal session inside the container
 - Useful for debugging, checking files, or running commands
@@ -1214,7 +1200,7 @@ docker exec -it ecom-container bash
 
 ## Docker Build Command (Using Dockerfile)
 
-docker build -t <username>/<image-name> .
+'docker build -t username/image-name' .
 
 - Builds an image using a Dockerfile
 - Dot (.) represents current directory
@@ -1222,14 +1208,14 @@ docker build -t <username>/<image-name> .
 
 Example:
 
-docker build -t mogiliaps/ecom-application .
+'docker build -t mogiliaps/ecom-application' .
 
 ---
 
 ## Inspect Container Details
 
-docker inspect <container-id>
-docker inspect <container-name>
+'docker inspect container-id'
+'docker inspect container-name'
 
 - Provides detailed JSON information
 - Includes networking, volumes, environment variables, mounts
@@ -1277,14 +1263,14 @@ This section explains how to **run a Spring Boot application inside a Docker con
 
 Check Docker images available on your system:
 
-docker images
+> docker images
 
 - Lists all locally available Docker images
 - Includes application image and buildpack images
 
 Check running containers:
 
-docker ps
+> docker ps
 
 - Shows currently running containers
 - Empty output means no containers are running
@@ -1295,17 +1281,17 @@ docker ps
 
 Run the application using the Docker image:
 
-docker run -p 8080:8080 <image-name>
+> docker run -p 8080:8080 image-name
 
 Explanation:
 
 - docker run → Runs a container from an image
 - -p 8080:8080 → Maps host port 8080 to container port 8080
-- <image-name> → Name of the Docker image
+- image-name → Name of the Docker image
 
 📌 If the image is not available locally, pull it first:
 
-docker pull <image-name>
+> docker pull image-name
 
 ---
 
@@ -1355,7 +1341,7 @@ Running in normal mode blocks the terminal.
 
 To run in detached mode:
 
-docker run -d -p 8080:8080 <image-name>
+> docker run -d -p 8080:8080 image-name
 
 Explanation:
 
@@ -1364,13 +1350,13 @@ Explanation:
 
 Check running containers:
 
-docker ps
+> docker ps
 
 ---
 
 ### Viewing Logs of Detached Container
 
-docker logs <container-id>
+> docker logs container-id
 
 - Displays logs for the running container
 - Useful for debugging without attaching to terminal
@@ -1381,7 +1367,7 @@ docker logs <container-id>
 
 Stop a running container:
 
-docker stop <container-id>
+> docker stop container-id
 
 After stopping:
 
@@ -1394,11 +1380,11 @@ After stopping:
 
 Remove stopped container:
 
-docker rm <container-id>
+> docker rm container-id
 
 Remove image to free disk space:
 
-docker rmi <image-name>
+> docker rmi image-name
 
 📌 Docker images can consume several GBs of disk space.
 
